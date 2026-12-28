@@ -18,7 +18,13 @@
    "Oil and water don't mix",
    "Midnight feast",
    "Playing with fire",
-   "Around the clock"
+   "Around the clock",
+   "Fight fire with fire",
+   "Burnt out",
+   "Midnight Express",
+   "Oil slick",
+   "Ring of Fire",
+   "The witching hour"
   ]
  },
  {
@@ -43,7 +49,13 @@
    "Bird brain",
    "Birds of a feather flock together",
    "Hand in hand",
-   "Two's company"
+   "Two's company",
+   "Lend a hand",
+   "Hands down",
+   "Bush telegraph",
+   "Kill two birds with one stone",
+   "Free as a bird",
+   "Second hand"
   ]
  },
  {
@@ -59,10 +71,16 @@
   "a": [
    "Hit the hay",
    "Hay fever",
-   "Needle in a haystack",
+   "Roll in the hay",
    "Hit the road",
    "Hit for six",
-   "Sow your wild oats"
+   "Sow your wild oats",
+   "Hit the sack",
+   "Hit the jackpot",
+   "Hit the roof",
+   "Hit the nail on the head",
+   "Roll with the punches",
+   "Pack a punch"
   ]
  },
  {
@@ -84,7 +102,13 @@
    "Gift of the gab",
    "Gift-wrapped",
    "Big mouth",
-   "Dark horse"
+   "Dark horse",
+   "Horse around",
+   "Trojan horse",
+   "Down in the mouth",
+   "One-horse town",
+   "Never look back",
+   "The gift that keeps on giving"
   ]
  },
  {
@@ -106,7 +130,13 @@
    "Rock the boat",
    "Miss the boat",
    "Push the boat out",
-   "Row, Row, Row Your Boat"
+   "Row, Row, Row Your Boat",
+   "Paddle your own canoe",
+   "Burn your boats",
+   "Up in the air",
+   "Go with the flow",
+   "All hands on deck",
+   "Against the tide"
   ]
  },
  {
@@ -128,7 +158,13 @@
    "Raise the roof",
    "Hot under the collar",
    "Home sweet home",
-   "Copycat"
+   "Copycat",
+   "Hot to trot",
+   "Curiosity killed the cat",
+   "Fat cat",
+   "Hot property",
+   "Through the roof",
+   "House of Cards"
   ]
  },
  {
@@ -147,7 +183,13 @@
    "Breakfast in bed",
    "Rough diamond",
    "Breakfast of champions",
-   "Lucy in the Sky with Diamonds"
+   "Lucy in the Sky with Diamonds",
+   "Continental breakfast",
+   "Blood Diamond",
+   "Diamond geezer",
+   "The Breakfast Club",
+   "Most important meal of the day",
+   "Hidden gem"
   ]
  },
  {
@@ -169,7 +211,13 @@
    "Big shoes to fill",
    "If the shoe fits",
    "Out of the blue",
-   "Goody two-shoes"
+   "Goody two-shoes",
+   "Blue Monday",
+   "Shoestring budget",
+   "Walk a mile in my shoes",
+   "True blue",
+   "Blue blood",
+   "Dead man's shoes"
   ]
  },
  {
@@ -188,7 +236,13 @@
    "Wave goodbye",
    "Second wind",
    "Wind of Change",
-   "Blowin' in the Wind"
+   "Blowin' in the Wind",
+   "Hello, Goodbye",
+   "The Long Goodbye",
+   "Ill wind",
+   "Something in the air",
+   "Gone in 60 Seconds",
+   "Wind your neck in"
   ]
  },
  {
@@ -207,7 +261,13 @@
    "Hole in one",
    "An axe to grind",
    "Dig deep",
-   "Down the rabbit hole"
+   "Down the rabbit hole",
+   "Hatchet job",
+   "Get the axe",
+   "In a hole",
+   "Hole in the wall",
+   "Square peg in a round hole",
+   "Pick holes in it"
   ]
  },
  {
@@ -226,7 +286,13 @@
    "Three's a crowd",
    "Lucky dip",
    "Three cheers",
-   "Four-leaf clover"
+   "Four-leaf clover",
+   "Lucky streak",
+   "Lucky charm",
+   "Three wise men",
+   "The Three Musketeers",
+   "Pot of gold",
+   "Three Lions"
   ]
  },
  {
@@ -245,7 +311,13 @@
    "Heaven knows",
    "Angel face",
    "Seven wonders of the world",
-   "Pennies from heaven"
+   "Pennies from heaven",
+   "Seven Brides for Seven Brothers",
+   "Heaven forbid",
+   "Stairway to Heaven",
+   "Heaven Can Wait",
+   "Guardian angel",
+   "The Seven Year Itch"
   ]
  },
  {
@@ -267,7 +339,13 @@
    "Follow your nose",
    "Early riser",
    "Wake-up call",
-   "Coffee morning"
+   "Coffee morning",
+   "Nose to the grindstone",
+   "Wake Me Up Before You Go-Go",
+   "Nosy parker",
+   "The daily grind",
+   "Alarm bells ringing",
+   "Pay through the nose"
   ]
  },
  {
@@ -286,7 +364,13 @@
    "Point the finger",
    "On the ball",
    "Game, set and match",
-   "New balls, please"
+   "New balls, please",
+   "Ballpark figure",
+   "Point of no return",
+   "Courting disaster",
+   "Grand Slam",
+   "Match point",
+   "Moot point"
   ]
  },
  {
@@ -305,7 +389,13 @@
    "Wear your heart on your sleeve",
    "Golden handshake",
    "Cross my heart",
-   "Worth its weight in gold"
+   "Worth its weight in gold",
+   "Heart to heart",
+   "Change of heart",
+   "All that glitters is not gold",
+   "The golden rule",
+   "Gold rush",
+   "Heart of stone"
   ]
  },
  {
@@ -327,7 +417,13 @@
    "Rain or shine",
    "Bang the drum",
    "March to the beat of your own drum",
-   "Raindrops on roses"
+   "Raindrops on roses",
+   "Rain dance",
+   "Marching band",
+   "Drum roll",
+   "It never rains but it pours",
+   "Seventy-Six Trombones",
+   "Make some noise"
   ]
  },
  {
@@ -346,7 +442,13 @@
    "Bad hair day",
    "Down in the dumps",
    "Keep your hair on",
-   "Down to earth"
+   "Down to earth",
+   "Hair of the dog",
+   "Down and out",
+   "Splitting hairs",
+   "Let it go",
+   "Get down",
+   "By a hair's breadth"
   ]
  },
  {
@@ -371,7 +473,13 @@
    "Food for thought",
    "Wolf it down",
    "Fast food",
-   "Bite the hand that feeds you"
+   "Bite the hand that feeds you",
+   "Take a bite",
+   "Fed up",
+   "Chew it over",
+   "All you can eat",
+   "Grin and bear it",
+   "Stuffed to the gills"
   ]
  },
  {
@@ -390,7 +498,13 @@
    "Dinner is served",
    "Daydream believer",
    "Comfort food",
-   "Lost in thought"
+   "Lost in thought",
+   "Thought for the day",
+   "Handed to you on a plate",
+   "Thinking cap",
+   "Brain food",
+   "Dinner party",
+   "Wishful thinking"
   ]
  },
  {
@@ -412,7 +526,13 @@
    "Keep off the grass",
    "Green fingers",
    "Home and away",
-   "The other side of the coin"
+   "The other side of the coin",
+   "Grass roots",
+   "Green light",
+   "Green belt",
+   "Moving house",
+   "Go green",
+   "Home run"
   ]
  },
  {
@@ -431,7 +551,13 @@
    "Calm before the storm",
    "Like a thief in the night",
    "Weather the storm",
-   "Steal the show"
+   "Steal the show",
+   "Cloak and dagger",
+   "Steal a march",
+   "Thunderbirds",
+   "Private eye",
+   "Stormy weather",
+   "Any port in a storm"
   ]
  },
  {
@@ -453,7 +579,13 @@
    "Second wind",
    "Throw in the towel",
    "Wind of Change",
-   "Proceed with caution"
+   "Proceed with caution",
+   "Throw a wobbly",
+   "Danger zone",
+   "Throw down the gauntlet",
+   "Whirlwind romance",
+   "Warning shot",
+   "Blowing hot and cold"
   ]
  },
  {
@@ -475,7 +607,13 @@
    "Piggy in the middle",
    "Every penny counts",
    "Rain or shine",
-   "Money for old rope"
+   "Money for old rope",
+   "Save the day",
+   "Penny pincher",
+   "Cash cow",
+   "Make it rain",
+   "Saving grace",
+   "Look after the pennies"
   ]
  },
  {
@@ -500,7 +638,13 @@
    "Heads or tails",
    "Thumbs up",
    "Like two peas in a pod",
-   "Head over heels"
+   "Head over heels",
+   "Head to head",
+   "Rule of thumb",
+   "Better late than never",
+   "Heads will roll",
+   "It takes two to tango",
+   "Double trouble"
   ]
  },
  {
@@ -522,7 +666,13 @@
    "Pen pal",
    "Flex your muscles",
    "Pen pusher",
-   "Strong as an ox"
+   "Strong as an ox",
+   "Double-edged sword",
+   "Poison pen",
+   "Muscle memory",
+   "Sword of Damocles",
+   "Strong-arm tactics",
+   "Fall on your sword"
   ]
  },
  {
@@ -544,7 +694,13 @@
    "Cross my heart",
    "Heartbreaker",
    "Exit stage left",
-   "Growing pains"
+   "Growing pains",
+   "Out of sight, out of mind",
+   "Open-door policy",
+   "Door to door",
+   "Change of heart",
+   "Growth spurt",
+   "Heart's desire"
   ]
  },
  {
@@ -566,7 +722,13 @@
    "Keep an eye on it",
    "Pot luck",
    "Cooking on gas",
-   "Eagle-eyed"
+   "Eagle-eyed",
+   "The pot calling the kettle black",
+   "Boiling point",
+   "Keep the pot boiling",
+   "Eye of the storm",
+   "Simmer down",
+   "Cook up a storm"
   ]
  },
  {
@@ -588,7 +750,13 @@
    "Loud and clear",
    "Run for your life",
    "Lights, camera, action",
-   "Word of mouth"
+   "Word of mouth",
+   "Shout it from the rooftops",
+   "Twist and Shout",
+   "Talk is cheap",
+   "Have the last word",
+   "In so many words",
+   "Run off at the mouth"
   ]
  },
  {
@@ -607,7 +775,13 @@
    "Eye candy",
    "An eye for an eye",
    "Roses are red",
-   "A bird's-eye view"
+   "A bird's-eye view",
+   "Beauty is only skin deep",
+   "Beauty sleep",
+   "Eye-opener",
+   "A rose by any other name",
+   "English rose",
+   "Keep your eyes peeled"
   ]
  },
  {
@@ -626,7 +800,13 @@
    "Turncoat",
    "A cut above the rest",
    "Cut and run",
-   "Coat of many colours"
+   "Coat of many colours",
+   "Cut to the chase",
+   "Cut from the same cloth",
+   "Sugar-coat it",
+   "Cut and dried",
+   "Cut the mustard",
+   "Ride on someone's coattails"
   ]
  },
  {
@@ -648,7 +828,13 @@
    "Long in the tooth",
    "Bite the hand that feeds you",
    "Dog-eat-dog",
-   "Barking mad"
+   "Barking mad",
+   "Bite your tongue",
+   "Dog days",
+   "Tooth and nail",
+   "Bite the bullet",
+   "Sick as a dog",
+   "A dog's breakfast"
   ]
  },
  {
@@ -670,7 +856,13 @@
    "Hit the road",
    "Down to earth",
    "On the run",
-   "Hit and miss"
+   "Hit and miss",
+   "Ground-breaking",
+   "Run of the mill",
+   "Gain ground",
+   "Hit the deck",
+   "Run rings around",
+   "Stand your ground"
   ]
  },
  {
@@ -689,7 +881,13 @@
    "Bullseye",
    "Hit the target",
    "The man in the moon",
-   "Many moons ago"
+   "Many moons ago",
+   "Shoot the breeze",
+   "Shoot from the hip",
+   "Moonlighting",
+   "Off target",
+   "Promise the moon",
+   "On target"
   ]
  },
  {
@@ -708,7 +906,13 @@
    "Eye candy",
    "Throw the baby out with the bathwater",
    "Cry baby",
-   "Sugar rush"
+   "Sugar rush",
+   "Baby blues",
+   "Child's play",
+   "Baby face",
+   "Easy peasy",
+   "Babe in arms",
+   "Candy cane"
   ]
  },
  {
@@ -730,7 +934,13 @@
    "Ice Ice Baby",
    "Shipshape",
    "Cold as ice",
-   "Love Actually"
+   "Love Actually",
+   "Love Island",
+   "Ships that pass in the night",
+   "Abandon ship",
+   "Love on the rocks",
+   "Romeo and Juliet",
+   "Cold shoulder"
   ]
  },
  {
@@ -749,7 +959,13 @@
    "Save the planet",
    "King Kong",
    "Down to earth",
-   "Gorillas in the Mist"
+   "Gorillas in the Mist",
+   "Planet Earth",
+   "Monkey see, monkey do",
+   "Around the World in 80 Days",
+   "Mighty Joe Young",
+   "Tarzan",
+   "Heal the World"
   ]
  },
  {
@@ -771,7 +987,13 @@
    "Can't see the wood for the trees",
    "Toad in the hole",
    "Wind of Change",
-   "The Frog Prince"
+   "The Frog Prince",
+   "Weeping willow",
+   "Frog in your throat",
+   "Tree hugger",
+   "Out of the woods",
+   "Branch out",
+   "Leapfrog"
   ]
  },
  {
@@ -790,7 +1012,13 @@
    "Purple patch",
    "Rain or shine",
    "Born to the purple",
-   "Don't rain on my parade"
+   "Don't rain on my parade",
+   "Purple Haze",
+   "Raindrops Keep Fallin' on My Head",
+   "Umbrella",
+   "Rainmaker",
+   "Rain Man",
+   "Deep Purple"
   ]
  },
  {
@@ -812,7 +1040,13 @@
    "Room service",
    "Fawlty Towers",
    "Palm Sunday",
-   "Bed and breakfast"
+   "Bed and breakfast",
+   "Hotel Transylvania",
+   "Club Tropicana",
+   "Walking on Sunshine",
+   "Island in the Sun",
+   "The Grand Budapest Hotel",
+   "A place in the sun"
   ]
  },
  {
@@ -831,7 +1065,13 @@
    "Rough diamond",
    "Forever and ever",
    "Shine bright like a diamond",
-   "Forever Young"
+   "Forever Young",
+   "Diamond jubilee",
+   "Live Forever",
+   "Diamond in the rough",
+   "Forever and a day",
+   "Diamond Life",
+   "Black diamond"
   ]
  }
 ]

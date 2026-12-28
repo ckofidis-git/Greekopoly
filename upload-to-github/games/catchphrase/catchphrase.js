@@ -1,16 +1,25 @@
 // Catchphrase: an emoji picture builds up on the big screen; the first player to pick the right phrase wins the round,
-// then plays the Bonus Catchphrase (a hidden picture behind 9 squares). If they miss, the others get one buzzer try.
+// then plays the Bonus Catchphrase (a hidden picture behind 9 squares) — only the round winner may guess it.
+// After the last round comes the Pyramid Race: one puzzle at a time for everyone, a right answer climbs one row.
 // Most points after the chosen number of rounds wins.
 const fs = require('fs');
 const path = require('path');
 
 const MAX_PLAYERS = 12;
-const MS = { step: 1600, choicesAt: 3000, afterLast: 10000, result: 6000, stop: 12000, bonus: 15000, buzz: 10000, bonusResult: 7000 };
+// how many answers each level sees, and how long the picture builds before they appear
+const LEVEL = { kids: { choices: 4, choicesAt: 3000 }, adults: { choices: 6, choicesAt: 6000 } };
+const MS = {
+  step: 1600, afterLast: 10000, result: 6000, stop: 12000, bonus: 15000, bonusResult: 7000,
+  // Pyramid Race: quicker pictures; the reveal waits for every climber in turn, then the star
+  finalIntro: 6000, climbStep: 1200, climbResult: (climbers) => 2500 + 900 * climbers + 3500,
+};
+const ROWS = 5; // the pyramid has 5 rows: reaching row 5 is the top
 const PTS = {
   // a right answer: 100 plus up to 100 more for speed, in tens
   main: (left, total) => 100 + Math.round((100 * Math.max(0, left)) / total / 10) * 10,
   // the bonus is worth less with each square removed
   bonus: (removed) => Math.max(100, 500 - 50 * removed),
+  star: 50, summit: 500,
 };
 const LEVELS = ['kids', 'adults'];
 
@@ -36,7 +45,7 @@ class Catchphrase {
   constructor(code, onChange = () => {}, { rng = Math.random, now = () => Date.now(), schedule = setTimeout, cancel = clearTimeout, puzzles = null, memory = RECENT } = {}) {
     Object.assign(this, { code, onChange, rng, now, schedule, cancel, memory });
     this.puzzles = withIds(puzzles || (PUZZLES = PUZZLES || loadPuzzles()));
-    this.phase = 'lobby'; // lobby | puzzle | result | stop | bonus | buzz | bonusResult | final
+    this.phase = 'lobby'; // lobby | puzzle | result | stop | bonus | bonusResult | finalIntro | climb | climbResult | final
     this.players = [];
     this.settings = { level: 'kids', rounds: 10, lang: 'en' };
     this.seen = new Map();
@@ -54,7 +63,7 @@ class Catchphrase {
     name = String(name || '').trim().slice(0, 14);
     if (!name) return 'err.name';
     if (this.players.some((p) => p.name.toLowerCase() === name.toLowerCase())) return 'err.nameTaken';
-    this.players.push({ id, name, avatar: String(avatar || '⭐').slice(0, 8), connected: true, points: 0 });
+    this.players.push({ id, name, avatar: String(avatar || '⭐').slice(0, 8), connected: true, points: 0, row: 0 });
     return null;
   }
 
@@ -65,15 +74,14 @@ class Catchphrase {
 
   // A player disconnected or was removed: don't keep anyone waiting for them.
   playerLeft(id) {
-    if (this.phase === 'puzzle') this.checkAllLocked();
-    else if (this.phase === 'buzz' && !this.buzzers().length) this.endBonus(false);
+    if (this.phase === 'puzzle' || this.phase === 'climb') this.checkAllLocked();
     else if ((this.phase === 'stop' || this.phase === 'bonus') && this.result && this.result.winner === id) this.winnerGone();
   }
   winnerHere() { const w = this.result && this.P(this.result.winner); return !!w && w.connected; }
-  // the round winner can't play their bonus: a square still comes off, then the others get the buzzer
+  // the round winner can't play their bonus: a square still comes off and the bonus carries over
   winnerGone() {
     if (this.phase === 'stop') this.removeSquare();
-    this.afterWinnerMiss();
+    this.endBonus(false);
   }
 
   setSettings(s = {}) {
@@ -101,20 +109,21 @@ class Catchphrase {
     this.phaseNext = next || null;
     this.timer = ms ? this.schedule(() => { this.timer = null; next(); this.onChange(); }, ms) : null;
   }
+  lv() { return LEVEL[this.settings.level] || LEVEL.kids; }
   remaining() { return this.paused || (this.phaseEnds ? Math.max(0, this.phaseEnds - this.now()) : 0); }
   // the four answers appear a little after the puzzle starts; tell the screens when
   scheduleChoices() {
     this.cancel(this.subTimer); this.subTimer = null;
-    const wait = MS.choicesAt - (this.puzzleMs - this.remaining());
+    const wait = this.lv().choicesAt - (this.puzzleMs - this.remaining());
     if (wait > 0) this.subTimer = this.schedule(() => { this.subTimer = null; this.onChange(); }, wait);
   }
-  choicesOpen() { return this.phase === 'puzzle' && this.puzzleMs - this.remaining() >= MS.choicesAt; }
+  choicesOpen() { return (this.phase === 'puzzle' || this.phase === 'climb') && this.puzzleMs - this.remaining() >= this.lv().choicesAt; }
 
   // ---------- flow ----------
   start() {
     if (this.phase !== 'lobby' && this.phase !== 'final') return 'err.running';
     if (!this.players.length) return 'err.noPlayers';
-    for (const p of this.players) p.points = 0;
+    for (const p of this.players) { p.points = 0; p.row = 0; }
     this.used = new Set(); this.round = 0; this.bonus = null; this.history = [];
     this.nextPuzzle();
     return null;
@@ -138,30 +147,31 @@ class Catchphrase {
   }
 
   nextPuzzle() {
-    if (this.round >= this.settings.rounds) return this.finish();
+    if (this.round >= this.settings.rounds) return this.startFinal();
     const p = this.pick('main');
     if (!p) return this.finish();
     this.remember(p);
     this.round++;
-    const order = this.shuffle([0, 1, 2, 3]);
-    this.puzzle = { id: p.id, steps: p.steps, a: order.map((i) => p.a[i]), correct: order.indexOf(0) };
+    const answers = p.a.slice(0, this.lv().choices);
+    const order = this.shuffle(answers.map((_, i) => i));
+    this.puzzle = { id: p.id, steps: p.steps, a: order.map((i) => answers[i]), correct: order.indexOf(0) };
     this.guesses = {}; this.result = null; this.bonusResult = null;
     this.puzzleMs = p.steps.length * MS.step + MS.afterLast;
     this.setPhase('puzzle', this.puzzleMs, () => this.endPuzzle(null));
     this.scheduleChoices();
   }
 
-  // Main round (and the bonus buzzer): one guess each.
+  // Main round: one guess each.
   guess(pid, idx) {
     const p = this.P(pid);
     idx = Number(idx);
     if (!p) return 'err.notNow';
     if (this.paused) return 'err.paused';
-    if (this.phase === 'buzz') return this.buzz(pid, idx);
+    if (this.phase === 'climb') return this.climbGuess(pid, idx);
     if (this.phase !== 'puzzle') return 'err.notNow';
     if (!this.choicesOpen()) return 'err.notYet';
     if (pid in this.guesses) return 'err.locked';
-    if (!(idx >= 0 && idx < 4)) return 'err.notNow';
+    if (!(idx >= 0 && idx < this.puzzle.a.length)) return 'err.notNow';
     this.guesses[pid] = idx;
     if (idx === this.puzzle.correct) this.endPuzzle(pid);
     else this.checkAllLocked();
@@ -170,7 +180,9 @@ class Catchphrase {
   // only players who are still here count (a sleeping phone shouldn't hold the round open)
   checkAllLocked() {
     const here = this.players.filter((p) => p.connected);
-    if (this.phase === 'puzzle' && here.length && here.every((p) => p.id in this.guesses)) this.endPuzzle(null);
+    if (!here.length || !here.every((p) => p.id in this.guesses)) return;
+    if (this.phase === 'puzzle') this.endPuzzle(null);
+    else if (this.phase === 'climb') this.endClimb();
   }
 
   endPuzzle(winner) {
@@ -187,8 +199,7 @@ class Catchphrase {
       const b = this.pick('bonus');
       if (!b) return this.nextPuzzle();
       this.remember(b);
-      const order = this.shuffle([0, 1, 2, 3, 4, 5]);
-      this.bonus = { id: b.id, pic: b.pic, a: order.map((i) => b.a[i]), correct: order.indexOf(0), removed: [] };
+      this.bonus = { id: b.id, pic: b.pic, answer: b.a[0], wrong: b.a.slice(1), a: [], correct: -1, removed: [] };
     }
     this.bonusResult = null;
     this.setPhase('stop', MS.stop, () => this.removeSquare());
@@ -205,7 +216,16 @@ class Catchphrase {
   removeSquare() {
     const left = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => !this.bonus.removed.includes(i));
     this.bonus.removed.push(left[Math.floor(this.rng() * left.length)]);
-    this.setPhase('bonus', MS.bonus, () => this.afterWinnerMiss());
+    this.drawBonusChoices();
+    this.setPhase('bonus', MS.bonus, () => this.endBonus(false));
+  }
+
+  // every attempt: the right answer plus a fresh random 5 wrong ones, so elimination across carry-overs doesn't work
+  drawBonusChoices() {
+    const b = this.bonus;
+    const picks = [b.answer, ...this.shuffle(b.wrong.slice()).slice(0, 5)];
+    b.a = this.shuffle(picks);
+    b.correct = b.a.indexOf(b.answer);
   }
 
   bonusGuess(pid, idx) {
@@ -215,19 +235,6 @@ class Catchphrase {
     idx = Number(idx);
     if (!(idx >= 0 && idx < 6)) return 'err.notNow';
     if (idx === this.bonus.correct) this.endBonus(true, pid, PTS.bonus(this.bonus.removed.length));
-    else this.afterWinnerMiss();
-    return null;
-  }
-  buzzers() { return this.players.filter((p) => p.id !== (this.result && this.result.winner) && p.connected); }
-  afterWinnerMiss() {
-    if (!this.buzzers().length) return this.endBonus(false);
-    this.setPhase('buzz', MS.buzz, () => this.endBonus(false));
-  }
-  // only the first tap counts, right or wrong
-  buzz(pid, idx) {
-    if (pid === this.result.winner) return 'err.notYou';
-    if (!(idx >= 0 && idx < 6)) return 'err.notNow';
-    if (idx === this.bonus.correct) this.endBonus(true, pid, PTS.bonus(this.bonus.removed.length) / 2);
     else this.endBonus(false, pid);
     return null;
   }
@@ -237,6 +244,58 @@ class Catchphrase {
     const over = solved || this.bonus.removed.length >= 9;
     this.bonusResult = { solved, by, points, over, correct: over ? this.bonus.correct : undefined, value: PTS.bonus(this.bonus.removed.length) };
     this.setPhase('bonusResult', MS.bonusResult, () => { if (over) this.bonus = null; this.nextPuzzle(); });
+  }
+
+  // ---------- Pyramid Race ----------
+  startFinal() {
+    if (!this.players.length) return this.finish();
+    for (const p of this.players) p.row = 0;
+    this.climbN = 0; this.climbResult = null; this.puzzle = null; this.result = null;
+    this.setPhase('finalIntro', MS.finalIntro, () => this.nextClimb());
+  }
+
+  nextClimb() {
+    // everyone has gone: stop the race rather than cycle puzzles forever
+    if (!this.players.some((pl) => pl.connected)) return this.finish();
+    const p = this.pick('main');
+    if (!p) return this.finish();
+    this.remember(p);
+    this.climbN++;
+    const answers = p.a.slice(0, this.lv().choices);
+    const order = this.shuffle(answers.map((_, i) => i));
+    this.puzzle = { id: p.id, steps: p.steps, a: order.map((i) => answers[i]), correct: order.indexOf(0) };
+    this.guesses = {}; this.climbResult = null;
+    this.puzzleMs = p.steps.length * MS.climbStep + MS.afterLast;
+    this.setPhase('climb', this.puzzleMs, () => this.endClimb());
+    this.scheduleChoices();
+  }
+
+  // everyone gets one guess; nothing is revealed until the puzzle ends
+  climbGuess(pid, idx) {
+    if (!this.choicesOpen()) return 'err.notYet';
+    if (pid in this.guesses) return 'err.locked';
+    if (!(idx >= 0 && idx < this.puzzle.a.length)) return 'err.notNow';
+    const left = this.remaining();
+    this.guesses[pid] = { idx, left, ms: this.puzzleMs - left - this.lv().choicesAt };
+    this.checkAllLocked();
+    return null;
+  }
+
+  endClimb() {
+    const right = Object.entries(this.guesses).filter(([pid, g]) => g.idx === this.puzzle.correct && this.P(pid));
+    const gained = {}, speed = {};
+    for (const [pid, g] of right) { gained[pid] = speed[pid] = PTS.main(g.left, this.puzzleMs); this.P(pid).row = Math.min(ROWS, this.P(pid).row + 1); }
+    const fastest = right.slice().sort((a, b) => a[1].ms - b[1].ms)[0];
+    if (fastest) gained[fastest[0]] += PTS.star;
+    const summit = right.map(([pid]) => pid).filter((pid) => this.P(pid).row >= ROWS);
+    for (const pid of summit) gained[pid] += summit.length > 1 ? PTS.summit / 2 : PTS.summit;
+    for (const [pid, pts] of Object.entries(gained)) this.P(pid).points += pts;
+    this.climbResult = {
+      order: this.shuffle(right.map(([pid]) => pid)), // revealed one by one in no particular order
+      first: fastest ? fastest[0] : null, firstMs: fastest ? Math.max(0, fastest[1].ms) : null,
+      gained, speed, summit, correct: this.puzzle.correct,
+    };
+    this.setPhase('climbResult', MS.climbResult(right.length), () => (summit.length ? this.finish() : this.nextClimb()));
   }
 
   finish() {
@@ -264,6 +323,7 @@ class Catchphrase {
       }
       case 'skip':
         if (this.phase === 'puzzle') { this.endPuzzle(null); return null; }
+        if (this.phase === 'climb') { this.endClimb(); return null; }
         if (this.phaseNext && this.phase !== 'lobby' && this.phase !== 'final') { const n = this.phaseNext; n(); return null; }
         return 'err.notNow';
       case 'pause':
@@ -272,7 +332,7 @@ class Catchphrase {
           this.paused = null;
           this.phaseEnds = this.now() + left;
           this.timer = this.schedule(() => { this.timer = null; this.phaseNext(); this.onChange(); }, left);
-          if (this.phase === 'puzzle') this.scheduleChoices();
+          if (this.phase === 'puzzle' || this.phase === 'climb') this.scheduleChoices();
           return null;
         }
         if (!this.phaseEnds) return 'err.notNow';
@@ -288,14 +348,16 @@ class Catchphrase {
   // ---------- views ----------
   view(forPlayerId = null) {
     const pz = this.puzzle, b = this.bonus;
-    const showMain = ['result', 'stop', 'bonus', 'buzz', 'bonusResult', 'final'].includes(this.phase);
-    const inBonus = ['stop', 'bonus', 'buzz', 'bonusResult'].includes(this.phase);
+    const showMain = ['result', 'stop', 'bonus', 'bonusResult', 'climbResult', 'final'].includes(this.phase);
+    const inFinal = ['finalIntro', 'climb', 'climbResult', 'final'].includes(this.phase);
+    const inBonus = ['stop', 'bonus', 'bonusResult'].includes(this.phase);
     const v = {
       code: this.code, phase: this.phase, settings: this.settings, round: this.round,
       remainingMs: this.remaining(), paused: !!this.paused, phaseMs: this.phaseMs || 0,
-      players: this.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, connected: p.connected, points: p.points, locked: this.phase === 'puzzle' && p.id in (this.guesses || {}) })),
-      puzzle: pz && this.phase !== 'lobby' ? {
-        id: pz.id, steps: pz.steps, puzzleMs: this.puzzleMs, elapsedMs: this.phase === 'puzzle' ? this.puzzleMs - this.remaining() : this.puzzleMs,
+      players: this.players.map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, connected: p.connected, points: p.points, locked: (this.phase === 'puzzle' || this.phase === 'climb') && p.id in (this.guesses || {}) })),
+      puzzle: pz && this.phase !== 'lobby' && this.phase !== 'finalIntro' ? {
+        id: pz.id, steps: pz.steps, puzzleMs: this.puzzleMs, stepMs: inFinal ? MS.climbStep : MS.step,
+        elapsedMs: this.phase === 'puzzle' || this.phase === 'climb' ? this.puzzleMs - this.remaining() : this.puzzleMs,
         choices: this.choicesOpen() || showMain ? pz.a : null, correct: showMain ? pz.correct : undefined,
       } : null,
       result: showMain ? this.result : null,
@@ -305,6 +367,8 @@ class Catchphrase {
         correct: this.phase === 'bonusResult' && this.bonusResult.over ? b.correct : undefined,
       } : null,
       bonusResult: this.phase === 'bonusResult' ? this.bonusResult : null,
+      pyramid: inFinal ? { rows: Object.fromEntries(this.players.map((p) => [p.id, p.row])), n: this.climbN || 0, answered: Object.keys(this.guesses || {}).length } : null,
+      climbResult: this.phase === 'climbResult' ? this.climbResult : null,
       ranking: this.phase === 'final' ? this.ranking().map((p) => p.id) : null,
       history: this.phase === 'final' ? this.history : null,
     };
@@ -312,14 +376,14 @@ class Catchphrase {
     if (me) {
       const g = this.guesses || {};
       v.me = {
-        id: me.id, points: me.points,
-        locked: this.phase === 'puzzle' && me.id in g, myGuess: me.id in g ? g[me.id] : null,
+        id: me.id, points: me.points, row: me.row,
+        locked: (this.phase === 'puzzle' || this.phase === 'climb') && me.id in g,
+        myGuess: me.id in g ? (typeof g[me.id] === 'object' ? g[me.id].idx : g[me.id]) : null,
         isWinner: !!this.result && this.result.winner === me.id && inBonus,
-        canBuzz: this.phase === 'buzz' && me.id !== this.result.winner,
       };
     }
     return v;
   }
 }
 
-module.exports = { Catchphrase, loadPuzzles, PTS, MS };
+module.exports = { Catchphrase, loadPuzzles, PTS, MS, LEVEL };

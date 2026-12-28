@@ -57,6 +57,8 @@
   .choice button .L { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.9); color: var(--c); font-weight: 800; }
   .choice.six button { padding: 12px 14px; font-size: 1.1rem; }
   .choice button.right { outline: 5px solid #fde047; }
+  /* your locked-in answer: not a hint that it's right */
+  .choice button.picked { outline: 5px dashed #fff; opacity: 1; } .choice button:disabled:not(.picked) { opacity: .45; }
   .stopbtn { font-size: 3rem; font-weight: 800; padding: 40px 10px; border-radius: 50%; aspect-ratio: 1; width: 70vw; max-width: 300px; margin: 10px auto; display: block; color: #fff;
     background: radial-gradient(circle at 40% 35%, #ff7a7a, #dc2626); box-shadow: 0 10px 0 #991b1b, 0 0 40px rgba(255,80,80,.6); animation: pulse2 1s ease-in-out infinite; }
   @keyframes pulse2 { 50% { transform: scale(1.06); } }
@@ -89,6 +91,7 @@
 <script src="/socket.io/socket.io.js"></script>
 <script src="i18n.js"></script>
 <script src="common.js"></script>
+<script src="sound.js"></script>
 <script src="play.js"></script>
 </body>
 </html>

@@ -93,7 +93,7 @@ module.exports = function mountCatchphrase(app, io) {
       broadcast(code);
     });
 
-    // Players: guess (main round and the bonus buzzer), stop (the round winner removes a square), bonus (the winner's bonus guess)
+    // Players: guess (main round), stop (the round winner removes a square), bonus (the winner's bonus guess)
     socket.on('act', ({ type, idx } = {}, cb) => {
       const { code, playerId } = socket.data;
       const g = games.get(code);

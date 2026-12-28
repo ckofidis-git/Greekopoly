@@ -103,6 +103,26 @@
   .lockrow span { background: rgba(255,255,255,.2); border-radius: 99px; padding: 2px 12px; }
   .row-p.out { opacity: .55; }
   .row-p.win { outline: 4px solid #fde047; }
+  /* ---------- Pyramid Race ---------- */
+  .finalwrap { display: flex; gap: 2vw; align-items: center; width: 100%; height: 100%; }
+  .fside { flex: 1.5; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1.6vh; }
+  .tv.small { height: 30vh; width: 100%; padding: 1vh 1vw; gap: 1.2vw; }
+  .tv.small .sayit { display: none; }
+  .tv.small .pc { font-size: 10vh; } .tv.small .bigpc { font-size: 13vh; }
+  .pyr { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .5vh; }
+  .prow { display: flex; gap: .5vw; }
+  .hex { width: 9vh; height: 7.8vh; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); background: rgba(255,255,255,.22);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 3.4vh; line-height: 1; position: relative; transition: background .4s; }
+  .hex.taken { background: var(--pc); }
+  .hex.top { background: linear-gradient(160deg, #fde047, #f59e0b); font-size: 4vh; }
+  .hex.pop span, .startline .pop { animation: climb .6s cubic-bezier(.2,.8,.3,1.4); display: inline-block; }
+  @keyframes climb { from { transform: translateY(9vh) scale(.6); } }
+  .hex.star { animation: starhex 1.2s ease; box-shadow: 0 0 30px #fde047; }
+  @keyframes starhex { 0% { transform: scale(1); } 30% { transform: scale(1.35) rotate(8deg); } 100% { transform: scale(1); } }
+  .hex .starb { position: absolute; top: -.2vh; right: 1vh; font-size: 3vh; animation: popin .5s ease; }
+  .startline { margin-top: 1vh; min-height: 5vh; font-size: 3.6vh; background: rgba(255,255,255,.15); border-radius: 99px; padding: .4vh 2vw; }
+  .firstb { display: inline-block; background: #fde047; color: #5b3a00; padding: .6vh 1.6vw; border-radius: 99px; animation: popin .5s ease; }
+
 </style>
 </head>
 <body>
@@ -165,6 +185,7 @@
 <script src="/socket.io/socket.io.js"></script>
 <script src="i18n.js"></script>
 <script src="common.js"></script>
+<script src="sound.js"></script>
 <script src="host.js"></script>
 </body>
 </html>

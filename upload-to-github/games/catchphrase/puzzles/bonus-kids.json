@@ -15,7 +15,13 @@
    "Basketball",
    "Ball game",
    "Bigfoot",
-   "Footpath"
+   "Footpath",
+   "Footstep",
+   "Netball",
+   "Bare feet",
+   "Ball pit",
+   "Tiptoe",
+   "Slam dunk"
   ]
  },
  {
@@ -34,7 +40,13 @@
    "Hole in one",
    "Rabbit hole",
    "Keyboard",
-   "Lock and key"
+   "Lock and key",
+   "Keypad",
+   "Black hole",
+   "Door key",
+   "Hole punch",
+   "Pothole",
+   "Locksmith"
   ]
  },
  {
@@ -53,7 +65,13 @@
    "Wedding ring",
    "Ring finger",
    "All ears",
-   "Ear muffs"
+   "Ear muffs",
+   "Earwig",
+   "Earache",
+   "Diamond ring",
+   "Ring road",
+   "Ear plugs",
+   "Boxing ring"
   ]
  },
  {
@@ -72,7 +90,13 @@
    "Walk the dog",
    "Honeymoon",
    "Sleepwalk",
-   "Walkie-talkie"
+   "Walkie-talkie",
+   "Full moon",
+   "Half moon",
+   "Moon landing",
+   "Walk the plank",
+   "Sponsored walk",
+   "Moonbeam"
   ]
  },
  {
@@ -94,7 +118,13 @@
    "Bumblebee",
    "Honey bee",
    "Race against time",
-   "Beat the clock"
+   "Beat the clock",
+   "Spelling bee",
+   "Bee sting",
+   "Alarm clock",
+   "Running late",
+   "Wake up",
+   "Time to go"
   ]
  },
  {
@@ -116,7 +146,13 @@
    "Head over heels",
    "Heads up",
    "Heads or tails",
-   "Cloud cuckoo land"
+   "Cloud cuckoo land",
+   "Head start",
+   "Headteacher",
+   "Thundercloud",
+   "Big head",
+   "Blue sky",
+   "Daydream"
   ]
  },
  {
@@ -138,7 +174,13 @@
    "Rain cloud",
    "Head in the clouds",
    "Singing in the rain",
-   "Every cloud has a silver lining"
+   "Every cloud has a silver lining",
+   "Spaghetti Bolognese",
+   "Rainy day",
+   "Food fight",
+   "Pasta bake",
+   "Weather forecast",
+   "April showers"
   ]
  },
  {
@@ -163,7 +205,13 @@
    "Head in the clouds",
    "Sandcastle",
    "Green fingers",
-   "Rapunzel"
+   "Rapunzel",
+   "King of the castle",
+   "Little Boy Blue",
+   "Bean bag",
+   "Skyscraper",
+   "Plant a seed",
+   "Peter and the Wolf"
   ]
  },
  {
@@ -188,7 +236,13 @@
    "Picnic basket",
    "Egg on your face",
    "Walking on eggshells",
-   "Bread basket"
+   "Bread basket",
+   "Egg hunt",
+   "Scrambled eggs",
+   "Egg cup",
+   "Shopping basket",
+   "Fried egg",
+   "Good egg"
   ]
  },
  {
@@ -207,7 +261,13 @@
    "Dog's dinner",
    "Gold star",
    "Doggy paddle",
-   "Back to school"
+   "Back to school",
+   "Top of the class",
+   "Head teacher",
+   "Puppy dog eyes",
+   "Class clown",
+   "Dog tired",
+   "Show and tell"
   ]
  },
  {
@@ -229,7 +289,13 @@
    "Home sweet home",
    "Cowbell",
    "Cowboy",
-   "Home alone"
+   "Home alone",
+   "Farmhouse",
+   "Dairy farm",
+   "Haunted house",
+   "Dolls' house",
+   "Barn dance",
+   "Open house"
   ]
  },
  {
@@ -248,7 +314,13 @@
    "Water slide",
    "Honeydew melon",
    "Water bottle",
-   "Like water off a duck's back"
+   "Like water off a duck's back",
+   "Water pistol",
+   "Water park",
+   "Watering can",
+   "Underwater",
+   "Water fight",
+   "Fruit salad"
   ]
  },
  {
@@ -267,7 +339,13 @@
    "The cat's whiskers",
    "Tongue-tied",
    "Copycat",
-   "Cat nap"
+   "Cat nap",
+   "Tongue out",
+   "Scaredy cat",
+   "Fat cat",
+   "Lick your lips",
+   "Cat burglar",
+   "Cool cat"
   ]
  },
  {
@@ -286,7 +364,13 @@
    "Holy cow",
    "Boy band",
    "Paperboy",
-   "Cow pat"
+   "Cow pat",
+   "Cowgirl",
+   "Boy Scout",
+   "Golden boy",
+   "Milkman",
+   "Mummy's boy",
+   "Cow print"
   ]
  },
  {
@@ -305,7 +389,13 @@
    "Puppy love",
    "Doggy paddle",
    "Home alone",
-   "Dog walker"
+   "Dog walker",
+   "Doggy bag",
+   "Housework",
+   "House party",
+   "Good boy",
+   "Dog collar",
+   "Housewarming"
   ]
  },
  {
@@ -324,7 +414,13 @@
    "Swordfish",
    "Cat nap",
    "Fishbowl",
-   "Cat flap"
+   "Cat flap",
+   "Fish cake",
+   "Cat food",
+   "Kitty cat",
+   "Jellyfish",
+   "Fishing rod",
+   "Cat's eyes"
   ]
  },
  {
@@ -343,7 +439,13 @@
    "Bouncy castle",
    "Sandpit",
    "Castle in the air",
-   "Beach ball"
+   "Beach ball",
+   "Sand dune",
+   "Bucket and spade",
+   "Seaside",
+   "Sandman",
+   "Sand art",
+   "Beach hut"
   ]
  },
  {
@@ -362,7 +464,13 @@
    "Wicked Witch of the West",
    "Hourglass figure",
    "Beach towel",
-   "Sandpaper"
+   "Sandpaper",
+   "Witch's hat",
+   "Broomstick",
+   "Running out of time",
+   "Egg timer",
+   "Magic spell",
+   "Sand timer"
   ]
  },
  {
@@ -381,7 +489,13 @@
    "Saved by the bell",
    "Back door",
    "Knock knock",
-   "Church bell"
+   "Church bell",
+   "Doormat",
+   "Doorstep",
+   "Bell ringer",
+   "Front door",
+   "Bluebell",
+   "Next door"
   ]
  },
  {
@@ -400,7 +514,13 @@
    "Bunk bed",
    "A Bug's Life",
    "Bed and breakfast",
-   "Love bug"
+   "Love bug",
+   "Bedroom",
+   "Bug spray",
+   "Bedtime story",
+   "Snug as a bug in a rug",
+   "Make your bed",
+   "Bedside table"
   ]
  },
  {
@@ -419,7 +539,13 @@
    "Bag of tricks",
    "Hands up",
    "Shopping bag",
-   "Lucky dip"
+   "Lucky dip",
+   "Handstand",
+   "Handprint",
+   "Bag for life",
+   "Hand-me-down",
+   "Goody bag",
+   "Sleeping bag"
   ]
  },
  {
@@ -438,7 +564,13 @@
    "Dog house",
    "Sheepdog",
    "Red rag to a bull",
-   "Puppy love"
+   "Puppy love",
+   "Bulldozer",
+   "Sausage dog",
+   "Guide dog",
+   "Dog bone",
+   "Bull ring",
+   "Dog lead"
   ]
  },
  {
@@ -457,7 +589,13 @@
    "Shipshape",
    "Pirate ship",
    "Outer space",
-   "Spaceman"
+   "Spaceman",
+   "Spacesuit",
+   "Cruise ship",
+   "Space hopper",
+   "Planet Earth",
+   "Space Invaders",
+   "Abandon ship"
   ]
  },
  {
@@ -476,7 +614,13 @@
    "Birthday",
    "Day off",
    "Lunch box",
-   "Christmas Day"
+   "Christmas Day",
+   "Boxing gloves",
+   "Boxing ring",
+   "Sports day",
+   "Bank holiday",
+   "Day trip",
+   "Knockout"
   ]
  },
  {
@@ -495,7 +639,13 @@
    "Bird brain",
    "Grumpy old man",
    "Bird's nest",
-   "Bluebird"
+   "Bluebird",
+   "Bird box",
+   "Birdsong",
+   "Bird table",
+   "Birdwatching",
+   "Bad mood",
+   "Ruffled feathers"
   ]
  },
  {
@@ -520,7 +670,13 @@
    "Full of hot air",
    "Party time",
    "Home alone",
-   "Pop goes the weasel"
+   "Pop goes the weasel",
+   "Birthday party",
+   "Hot-air balloon",
+   "Party popper",
+   "Water balloon",
+   "Haunted house",
+   "Moving house"
   ]
  },
  {
@@ -542,7 +698,13 @@
    "Sail away",
    "Girl power",
    "Shipshape",
-   "Sea shanty"
+   "Sea shanty",
+   "Seasick",
+   "Sailing boat",
+   "Ocean waves",
+   "Plain sailing",
+   "Surf's up",
+   "Message in a bottle"
   ]
  },
  {
@@ -564,7 +726,13 @@
    "Girl power",
    "Magic wand",
    "Library card",
-   "Abracadabra"
+   "Abracadabra",
+   "Story book",
+   "Bedtime story",
+   "Magic trick",
+   "Fairy tale",
+   "Spelling test",
+   "Read all about it"
   ]
  },
  {
@@ -583,7 +751,13 @@
    "Superstar",
    "Fox and hounds",
    "Gold star",
-   "Star of the show"
+   "Star of the show",
+   "Foxglove",
+   "Star of the week",
+   "Starlight",
+   "Wish upon a star",
+   "Fox cub",
+   "Rising star"
   ]
  },
  {
@@ -602,7 +776,13 @@
    "Ice skating",
    "Old age",
    "Ice cube",
-   "Cold as ice"
+   "Cold as ice",
+   "Ice lolly",
+   "Ice rink",
+   "Woolly mammoth",
+   "Ice hockey",
+   "Snowball",
+   "Stone Age"
   ]
  },
  {
@@ -621,7 +801,13 @@
    "Again and again",
    "Full marks",
    "Round and round",
-   "Top marks"
+   "Top marks",
+   "Try again",
+   "Full score",
+   "Hundreds and thousands",
+   "Repeat after me",
+   "One hundred percent",
+   "Over and over"
   ]
  },
  {
@@ -640,7 +826,13 @@
    "Winner takes all",
    "Turtle power",
    "World Cup",
-   "Race against time"
+   "Race against time",
+   "Gold medal",
+   "Champion",
+   "Shell suit",
+   "Trophy cabinet",
+   "First place",
+   "Slow motion"
   ]
  },
  {
@@ -659,7 +851,13 @@
    "Box clever",
    "Chit-chat",
    "Toy box",
-   "Speech bubble"
+   "Speech bubble",
+   "Gift box",
+   "Chat show",
+   "Jack-in-the-box",
+   "Cardboard box",
+   "Talk the talk",
+   "Think outside the box"
   ]
  },
  {
@@ -678,7 +876,13 @@
    "Cross my heart",
    "Lucky dip",
    "Make a wish",
-   "Finger painting"
+   "Finger painting",
+   "Four-leaf clover",
+   "Lucky charm",
+   "Luck of the Irish",
+   "Fingerprint",
+   "Crossroads",
+   "Good luck"
   ]
  },
  {
@@ -700,7 +904,13 @@
    "Time out",
    "Whale song",
    "Good times",
-   "Happy birthday"
+   "Happy birthday",
+   "Killer whale",
+   "Blue whale",
+   "Big smile",
+   "Happy days",
+   "Playtime",
+   "Time for bed"
   ]
  },
  {
@@ -719,7 +929,13 @@
    "Postman Pat",
    "Love letter",
    "At a snail's pace",
-   "Junk mail"
+   "Junk mail",
+   "Fan mail",
+   "Post box",
+   "Slow lane",
+   "Pen pal",
+   "Thank-you letter",
+   "Christmas card"
   ]
  },
  {
@@ -738,7 +954,13 @@
    "Take a seat",
    "Ugly duckling",
    "Rubber duck",
-   "Hot seat"
+   "Hot seat",
+   "Rocking chair",
+   "Highchair",
+   "Donald Duck",
+   "Duck egg",
+   "Duck down",
+   "Deckchair"
   ]
  },
  {
@@ -757,7 +979,13 @@
    "Hair-raising",
    "Bad hair day",
    "Brush your teeth",
-   "Haircut"
+   "Haircut",
+   "Hairband",
+   "Hair dryer",
+   "Hairspray",
+   "Paint pot",
+   "Brush up",
+   "Ponytail"
   ]
  },
  {
@@ -776,7 +1004,13 @@
    "Squeaky clean",
    "Soap opera",
    "Bath bomb",
-   "Wash your hands"
+   "Wash your hands",
+   "Bubble wrap",
+   "Bathroom",
+   "Bubblegum",
+   "Bar of soap",
+   "Splish splash",
+   "Wash day"
   ]
  },
  {
@@ -795,7 +1029,13 @@
    "Sweetie pie",
    "Candy floss",
    "Old lady",
-   "Lolly stick"
+   "Lolly stick",
+   "Sweet shop",
+   "Ice lolly",
+   "Lady and the Tramp",
+   "Dinner lady",
+   "Sugar rush",
+   "Pick 'n' mix"
   ]
  }
 ]

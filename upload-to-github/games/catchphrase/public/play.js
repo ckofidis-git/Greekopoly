@@ -1,7 +1,7 @@
-// Phone: pick the phrase, press STOP and guess the bonus when you win a round, buzz when someone else misses it.
+// Phone: pick the phrase, press STOP and guess the bonus when you win a round, and race up the pyramid in the final.
 const socket = io('/catchphrase');
 let code = (new URLSearchParams(location.search).get('g') || '').toUpperCase();
-let me = null, S = null, avatar = null, shownKey = '';
+let me = null, S = null, avatar = null, shownKey = '', starTimer = null;
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
 // ---------- joining ----------
@@ -56,8 +56,8 @@ const who = (id) => { const p = id && P(id); return p ? `${p.avatar} ${esc(p.nam
 function act(type, extra = {}) {
   socket.emit('act', { type, ...extra }, (r) => { if (r && r.error) { toast(t(r.error)); beep([300, 220], 0.12); } });
 }
-const choicesHTML = (list, kind, right) => `<div class="choice ${list.length > 4 ? 'six' : ''}">${list.map((a, i) =>
-  `<button data-${kind}="${i}" class="${right === i ? 'right' : ''}" style="--c:${LCOL[i]}" ${kind === 'none' ? 'disabled' : ''}><span class="L">${LETTERS[i]}</span>${esc(a)}</button>`).join('')}</div>`;
+const choicesHTML = (list, kind, mark, picked = -1) => `<div class="choice ${list.length > 4 ? 'six' : ''}">${list.map((a, i) =>
+  `<button data-${kind}="${i}" class="${mark === i ? 'right' : ''} ${picked === i ? 'picked' : ''}" style="--c:${LCOL[i]}" ${kind === 'none' ? 'disabled' : ''}><span class="L">${LETTERS[i]}</span>${esc(a)}</button>`).join('')}</div>`;
 const card = (emoji, title, sub = '') => `<div class="card"><div class="big-e">${emoji}</div><h2>${title}</h2>${sub ? `<div class="muted" style="font-size:1.1rem">${sub}</div>` : ''}</div>`;
 
 function render(state) {
@@ -67,15 +67,18 @@ function render(state) {
   const p = P(me), m = S.me, main = $('#main');
   $('#hA').textContent = p.avatar;
   $('#hN').textContent = p.name;
-  $('#hT').textContent = S.phase === 'lobby' ? '' : t('pts', { n: m.points });
-  const timed = ['puzzle', 'stop', 'bonus', 'buzz'].includes(S.phase);
+  // during a pyramid reveal the star and summit points stay hidden until the big screen shows them
+  const cr0 = S.phase === 'climbResult' && S.climbResult, hidden = cr0 && cr0.gained[me] ? cr0.gained[me] - cr0.speed[me] : 0;
+  $('#hT').textContent = S.phase === 'lobby' ? '' : t('pts', { n: m.points - hidden });
+  const timed = ['puzzle', 'stop', 'bonus', 'climb'].includes(S.phase);
   $('#bar').classList.toggle('hidden', !timed);
   if (timed) { syncTimer(S, S.phaseMs); if (!S.paused) runTimerBar($('#bar')); else cancelAnimationFrame(runTimerBar.raf); }
   const winner = S.result && S.result.winner;
   // only redraw when something the player sees has changed (keeps taps from being lost mid-redraw)
-  const key = [S.phase, S.round, S.puzzle && S.puzzle.choices ? 1 : 0, m.locked, m.isWinner, m.canBuzz, S.bonus && S.bonus.removed.length, LANG, S.players.length].join('|');
+  const key = [S.phase, S.round, S.puzzle && S.puzzle.choices ? 1 : 0, m.locked, m.isWinner, S.bonus && S.bonus.removed.length, S.pyramid && S.pyramid.n, LANG, S.players.length].join('|');
   if (key === shownKey) return;
   shownKey = key;
+  clearTimeout(starTimer);
 
   if (S.phase === 'lobby') {
     main.innerHTML = card(p.avatar, t('youreIn'), t('lookBig')) + `<div class="panel" style="font-size:1rem;line-height:1.5">${t('rules')}</div>`;
@@ -85,6 +88,28 @@ function render(state) {
     const place = S.ranking.indexOf(me) + 1;
     main.innerHTML = card(place === 1 ? '👑' : '🎬', place === 1 ? t('youWon') : t('youPlace', { ord: ordinal(place) }), t('yourPoints', { n: m.points }));
     if (place === 1) confetti(80);
+    return;
+  }
+  // ---------- Pyramid Race ----------
+  if (S.phase === 'finalIntro') { main.innerHTML = card('🔺', t('pyrTitle'), t('pyrPhone')); navigator.vibrate && navigator.vibrate([100, 60, 100]); return; }
+  if (S.phase === 'climb') {
+    const pz = S.puzzle, row = `<div class="banner2">${t('pyrYourRow', { n: m.row })}</div>`;
+    if (!pz.choices) main.innerHTML = row + card('👀', t('watchPic'), t('answersComing'));
+    else if (m.locked) main.innerHTML = `<div class="banner2">${t('pyrLocked')}</div>${choicesHTML(pz.choices, 'none', -1, m.myGuess)}`;
+    else { main.innerHTML = `${row}<div class="banner2 mine">${t('pickPhrase')}</div>${choicesHTML(pz.choices, 'guess')}`; navigator.vibrate && navigator.vibrate(60); }
+    return;
+  }
+  if (S.phase === 'climbResult') {
+    const cr = S.climbResult, a = esc(S.puzzle.choices[S.puzzle.correct]), mine = cr.order.indexOf(me);
+    if (mine < 0) { main.innerHTML = card('🧗', t('pyrNotThis'), t('wasIt', { a })); return; }
+    main.innerHTML = card('⬆️', t('pyrClimbed', { n: m.row }), `+${cr.speed[me]}`);
+    beep([523, 784], 0.08);
+    // the star is revealed on the big screen after everyone has climbed, so the phone waits for the same moment
+    starTimer = setTimeout(() => {
+      $('#hT').textContent = t('pts', { n: m.points });
+      if (cr.summit.includes(me)) { main.innerHTML = card('🏆', t('pyrYouTop'), cr.first === me ? t('pyrYouFirst') : ''); confetti(90); beep([523, 659, 784, 1046, 1318], 0.1); }
+      else if (cr.first === me) { main.innerHTML = card('⚡', t('pyrYouFirst'), t('pyrClimbed', { n: m.row })); confetti(50); beep([784, 1046, 1318], 0.1); }
+    }, 2500 + 900 * cr.order.length + 1600);
     return;
   }
   if (S.phase === 'puzzle') {
@@ -112,11 +137,6 @@ function render(state) {
     main.innerHTML = m.isWinner
       ? `<div class="banner2 mine">${t('yourBonus')}</div>${choicesHTML(b.choices, 'bonus')}`
       : card('👀', t('bonusTitle'), t('otherBonus', { who: who(winner) }));
-    return;
-  }
-  if (S.phase === 'buzz') {
-    if (m.canBuzz) { main.innerHTML = `<div class="banner2 mine">${t('buzzNow')}</div>${choicesHTML(b.choices, 'guess')}`; navigator.vibrate && navigator.vibrate([80, 40, 80]); beep([880, 1175], 0.08); }
-    else main.innerHTML = card('🙈', t('youMissedBonus'));
     return;
   }
   if (S.phase === 'bonusResult') {
