@@ -24,6 +24,7 @@ require('./games/monster/server')(app, io);
 require('./games/bingo/server')(app, io);
 require('./games/uno/server')(app, io);
 require('./games/trivia/server')(app, io);
+require('./games/catchphrase/server')(app, io);
 
 app.use(express.static(path.join(__dirname, 'public'))); // the game picker
 
